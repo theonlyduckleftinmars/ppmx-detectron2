@@ -1,0 +1,297 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  background: #1a1a2e;
+  min-height: 100vh;
+  color: #e4e4e4;
+}
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.header h1 {
+  color: #4facfe;
+  margin-bottom: 0.5rem;
+}
+
+.header p {
+  color: #888;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Upload */
+.upload-zone {
+  width: 100%;
+  max-width: 600px;
+  border: 2px dashed #444;
+  border-radius: 8px;
+  padding: 2rem;
+  text-align: center;
+}
+
+.upload-zone.has-file {
+  border-style: solid;
+  border-color: #4facfe;
+}
+
+.upload-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.upload-zone p {
+  color: #888;
+}
+
+.upload-button,
+.process-button,
+.download-button {
+  padding: 0.75rem 1.5rem;
+  background: #4facfe;
+  color: #1a1a2e;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.upload-button:hover,
+.process-button:hover,
+.download-button:hover {
+  opacity: 0.9;
+}
+
+.process-button {
+  background: #00c853;
+}
+
+.process-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Preview */
+.preview-container {
+  width: 100%;
+}
+
+.preview-image {
+  width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.file-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+}
+
+.file-name {
+  color: #ccc;
+}
+
+.remove-button,
+.reset-button {
+  background: transparent;
+  border: 1px solid #ff6b6b;
+  color: #ff6b6b;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.remove-button:hover,
+.reset-button:hover {
+  background: #ff6b6b;
+  color: #1a1a2e;
+}
+
+.reset-button {
+  border-color: #4facfe;
+  color: #4facfe;
+}
+
+.reset-button:hover {
+  background: #4facfe;
+}
+
+/* Spinner */
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid transparent;
+  border-top-color: #1a1a2e;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Error */
+.error-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 600px;
+  padding: 1rem;
+  background: rgba(255, 107, 107, 0.1);
+  border: 1px solid #ff6b6b;
+  border-radius: 6px;
+}
+
+.error-box button {
+  background: transparent;
+  border: none;
+  color: #ff6b6b;
+  cursor: pointer;
+}
+
+/* Results */
+.results {
+  width: 100%;
+}
+
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  gap: 1rem;
+}
+
+.results-header h2 {
+  color: #00c853;
+}
+
+/* Stats */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  padding: 1.5rem;
+  border-radius: 8px;
+  text-align: center;
+  border: 1px solid #333;
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.stat-card.rooms .stat-number { color: #00c853; }
+.stat-card.doorways .stat-number { color: #ffa500; }
+
+.stat-label {
+  color: #888;
+  margin-top: 0.5rem;
+}
+
+/* Comparison */
+.comparison {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.comparison-item {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.comparison-item h3 {
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  color: #aaa;
+}
+
+.comparison-item img {
+  width: 100%;
+  display: block;
+}
+
+/* Downloads */
+.downloads {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.download-button {
+  flex: 1;
+}
+
+.download-button.cvat { background: #667eea; }
+.download-button.viz { background: #f5576c; }
+
+/* Details */
+.details-section {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.details-section summary {
+  cursor: pointer;
+  color: #888;
+}
+
+.details-section pre {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 6px;
+  overflow: auto;
+  max-height: 300px;
+  color: #aaa;
+}
+
+.footer {
+  text-align: center;
+  padding: 2rem 0 1rem;
+  color: #555;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .stats,
+  .comparison,
+  .downloads {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+  }
+}
